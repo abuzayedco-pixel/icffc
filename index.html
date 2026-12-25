@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ICFFC.COM — Coming Soon</title>
+  <meta name="description" content="ICFFC.COM is coming soon.">
+  <link rel="icon" href="logo.jpeg">
+  <style>
+    :root {
+      --navy: #0d2a8c;
+      --red: #e10600;
+      --ink: #1a1f36;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; }
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+      background: #ffffff;
+      color: var(--ink);
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    /* sporty slanted stripes, top and bottom */
+    .stripes {
+      height: 14px;
+      background: repeating-linear-gradient(
+        -60deg,
+        var(--navy) 0 40px,
+        var(--red) 40px 80px
+      );
+    }
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 48px 24px;
+    }
+    .logo {
+      width: min(720px, 92vw);
+      height: auto;
+      display: block;
+      animation: rise .8s ease-out both;
+    }
+    h1 {
+      margin-top: 8px;
+      font-size: clamp(2.2rem, 7vw, 4.5rem);
+      font-weight: 900;
+      font-style: italic;
+      text-transform: uppercase;
+      letter-spacing: .02em;
+      color: var(--navy);
+      animation: rise .8s .15s ease-out both;
+    }
+    h1 span { color: var(--red); }
+    .bar {
+      width: 120px;
+      height: 6px;
+      margin: 22px auto;
+      background: linear-gradient(90deg, var(--navy) 50%, var(--red) 50%);
+      transform: skewX(-20deg);
+      animation: rise .8s .3s ease-out both;
+    }
+    p {
+      max-width: 520px;
+      font-size: clamp(1rem, 2.4vw, 1.2rem);
+      line-height: 1.6;
+      color: #4a5070;
+      animation: rise .8s .45s ease-out both;
+    }
+    footer {
+      padding: 18px;
+      text-align: center;
+      font-size: .85rem;
+      color: #8a8fa8;
+    }
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: none; }
+    }
+    .bar { animation-name: rise-bar; }
+    @keyframes rise-bar {
+      from { opacity: 0; transform: skewX(-20deg) scaleX(0); }
+      to   { opacity: 1; transform: skewX(-20deg) scaleX(1); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="stripes"></div>
+  <main>
+    <img class="logo" src="logo.jpeg" alt="ICFFC.COM">
+    <h1>Coming <span>Soon</span></h1>
+    <div class="bar"></div>
+    <p>We're working hard on something new. Our website will be launching shortly — stay tuned.</p>
+  </main>
+  <footer>&copy; <span id="y">2026</span> ICFFC.COM. All rights reserved.</footer>
+  <div class="stripes"></div>
+  <script>document.getElementById('y').textContent = new Date().getFullYear();</script>
+</body>
+</html>
