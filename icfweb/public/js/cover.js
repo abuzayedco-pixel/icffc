@@ -36,7 +36,6 @@
     box.className = 'cover';
     box.innerHTML = `<div class="cover__stripes" aria-hidden="true"></div>
     <div class="cover__in">
-      <img class="cover__icf" src="/assets/logo.svg" alt="International Combat Federation" width="96" height="96">
       <img class="cover__logo" src="/assets/icffc-logo.jpeg" alt="ICFFC.COM" width="1086" height="362">
       <h1 class="cover__title">Coming <span>Soon</span></h1>
       <div class="cover__bar" aria-hidden="true"></div>
