@@ -87,11 +87,7 @@
     return raw('<svg class="icon' + (cls ? ' ' + cls : '') + '" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + (ICONS[name] || '') + '</svg>');
   }
 
-  const MARK = '<svg class="mark" viewBox="0 0 120 120" aria-hidden="true" focusable="false">' +
-    '<polygon points="38.6,8.3 81.4,8.3 111.7,38.6 111.7,81.4 81.4,111.7 38.6,111.7 8.3,81.4 8.3,38.6" fill="#0b1124"/>' +
-    '<polyline points="56,8.3 38.6,8.3 8.3,38.6 8.3,81.4 38.6,111.7 56,111.7" fill="none" stroke="#e5182c" stroke-width="7"/>' +
-    '<polyline points="64,8.3 81.4,8.3 111.7,38.6 111.7,81.4 81.4,111.7 64,111.7" fill="none" stroke="#2563ff" stroke-width="7"/>' +
-    '<g fill="#eef2ff"><rect x="29" y="43" width="8" height="34"/><path d="M46 43H66V51H50V69H66V77H46L42 73V47Z"/><path d="M71 43H91V51H79V56.5H88V63.5H79V77H71Z"/></g></svg>';
+  const MARK = '<img class="mark" src="assets/icffc-logo.png" alt="ICFFC.COM" width="900" height="136">';
   const mark = () => raw(MARK);
 
   const SILHOUETTE = '<svg class="photo__shape" viewBox="0 0 100 125" aria-hidden="true" preserveAspectRatio="xMidYMax meet"><circle cx="50" cy="45" r="19"/><path d="M6 125c2-25 19-42 44-42s42 17 44 42z"/></svg>';
@@ -503,7 +499,7 @@
     if (s) return html`<span class="${cls}"><img src="${s}" alt="" loading="lazy" decoding="async"></span>`;
     return html`<span class="${cls} photo--empty">${raw(SILHOUETTE)}<span class="photo__initials">${initials(name)}</span></span>`;
   }
-  // A product's photo, or the ICF mark when it has none
+  // A product's photo, or the ICFFC.COM logo when it has none
   function productImage(p) {
     const s = safeSrc(p && p.thumb);
     return s
@@ -768,7 +764,6 @@
       <div class="site-header__bar container">
         <a class="brand" href="index.html">
           ${mark()}
-          <span class="brand__text"><span class="brand__short">ICF</span><span class="brand__long">International Combat Federation</span></span>
         </a>
         <nav class="site-nav" id="site-nav" aria-label="Main">
           <ul class="site-nav__list">
@@ -883,7 +878,7 @@
     el.innerHTML = String(html`<div class="site-footer__glow" aria-hidden="true"></div>
       <div class="container site-footer__grid">
         <div class="site-footer__brand">
-          <a class="brand brand--footer" href="index.html">${mark()}<span class="brand__text"><span class="brand__short">ICF</span><span class="brand__long">International Combat Federation</span></span></a>
+          <a class="brand brand--footer" href="index.html">${mark()}</a>
           <p class="site-footer__line">Combat sports promotion based in Kozhikode, Kerala.</p>
         </div>
         <div class="site-footer__col">
