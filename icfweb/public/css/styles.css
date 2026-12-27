@@ -1682,25 +1682,23 @@
   .eticket__stub::before, .eticket__stub::after { display: none; }
 }
 
-/* ---------- "website under construction" cover (js/cover.js) ---------- */
+/* ---------- ICFFC.COM "Coming Soon" cover (js/cover.js) ---------- */
 @layer pages {
+  .is-covered, .is-covered body { background: #fff; }
   .is-covered body > :not(.cover) { display: none !important; }
-  .cover { position: relative; min-height: 100vh; min-height: 100dvh; display: grid; place-items: center; padding: 32px 16px; overflow: hidden; }
-  .cover__in { position: relative; width: 100%; max-width: 440px; padding: clamp(24px, 5vw, 36px); border-radius: 20px; border: 1px solid var(--line-2); background: var(--night); box-shadow: 0 24px 80px rgba(0, 0, 0, 0.7); text-align: center; }
-  .cover__logo { margin: 0 auto 18px; }
-  .cover__title { font-size: clamp(1.7rem, 1.3rem + 1.8vw, 2.3rem); font-weight: 800; line-height: 1.08; text-wrap: balance; }
-  .cover__text { margin: 12px 0 24px; color: var(--steel); }
-  /* background: construction tape, black and yellow stripes along both edges */
-  .cover__bg { position: absolute; inset: 0; overflow: hidden; pointer-events: none; user-select: none; }
-  .cover__tape { position: absolute; left: 50%; top: var(--y); width: max(170vw, 1500px); display: flex; justify-content: center; gap: 56px; padding: 26px 0; transform: translate(-50%, -50%) rotate(var(--a)); overflow: hidden; white-space: nowrap; color: #14110a; font-size: clamp(1.7rem, 1.2rem + 1.8vw, 2.8rem); font-weight: 900; line-height: 1; text-transform: uppercase; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
-    background: repeating-linear-gradient(-45deg, #14110a 0 16px, #ffc81f 16px 32px) top / 100% 14px no-repeat,
-      repeating-linear-gradient(-45deg, #14110a 0 16px, #ffc81f 16px 32px) bottom / 100% 14px no-repeat, #ffc81f; }
-  .cover__tape span { flex: none; }
-  .cover__tape--1 { --y: 8%; --a: 5deg; }
-  .cover__tape--2 { --y: 92%; --a: 4deg; }
-  .cover__tape--3 { --y: 30%; --a: -9deg; }
-  .cover__tape--4 { --y: 72%; --a: -7deg; }
-  .cover__tape--5 { --y: 51%; --a: 11deg; }
-  .cover__form { display: grid; gap: 14px; text-align: left; }
-  .cover__error { min-height: 1.4em; color: #fecdd3; font-size: 0.9rem; }
+  .cover { --navy: #0d2a8c; --crimson: #e10600; color-scheme: light; min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; background: #fff; color: #1a1f36; font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif; overflow-x: hidden; }
+  .cover__stripes { flex: none; height: 14px; background: repeating-linear-gradient(-60deg, var(--navy) 0 40px, var(--crimson) 40px 80px); }
+  .cover__in { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; padding: 32px 24px; text-align: center; }
+  .cover__icf { width: 96px; height: 96px; }
+  .cover__logo { width: min(620px, 92vw); height: auto; aspect-ratio: 1086 / 180; margin: 14px 0 10px; object-fit: cover; object-position: 50% 55%; filter: brightness(1.02); }
+  .cover__title { margin-top: 4px; font-size: clamp(2.2rem, 7vw, 4.2rem); font-weight: 900; font-style: italic; line-height: 1.1; text-transform: uppercase; letter-spacing: 0.02em; color: var(--navy); }
+  .cover__title span { color: var(--crimson); }
+  .cover__bar { width: 120px; height: 6px; margin: 20px auto; background: linear-gradient(90deg, var(--navy) 50%, var(--crimson) 50%); transform: skewX(-20deg); }
+  .cover__text { max-width: 520px; font-size: clamp(1rem, 2.4vw, 1.15rem); line-height: 1.6; color: #4a5070; }
+  .cover__form { display: grid; gap: 14px; width: 100%; max-width: 360px; margin-top: 28px; text-align: left; }
+  .cover__form .field__label { color: #1a1f36; }
+  .cover__form input, .cover__form input:hover, .cover__form input:focus { background: #fff; color: #1a1f36; border-color: #8a93b5; }
+  .cover__form input:focus-visible { outline: 3px solid var(--navy); outline-offset: 1px; }
+  .cover__error { min-height: 1.4em; color: #b80500; font-size: 0.9rem; }
+  .cover__foot { padding: 18px; text-align: center; font-size: 0.85rem; color: #666c88; }
 }

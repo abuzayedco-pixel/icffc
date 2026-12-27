@@ -1,0 +1,9 @@
+{
+  // Cloudflare publishes only the website folder below, not the rest of the repo.
+  "name": "icffc",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./icfweb/public",
+    "not_found_handling": "404-page"
+  }
+}

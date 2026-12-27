@@ -1,5 +1,5 @@
 /* =========================================================================
-   "Website under construction" cover, shown on every page until someone
+   ICFFC.COM "Coming Soon" cover, shown on every page until someone
    signs in with the preview username and password.
 
    To open the website to everyone: change ON to false and deploy again.
@@ -31,17 +31,16 @@
   }
 
   function show() {
-    document.title = 'Website under construction | ICF';
+    document.title = 'ICFFC.COM — Coming Soon';
     const box = document.createElement('main');
     box.className = 'cover';
-    // The background: strips of construction tape across the whole screen
-    const words = '<span>Under construction</span>'.repeat(14);
-    const tapes = [1, 2, 3, 4, 5].map((n) => `<div class="cover__tape cover__tape--${n}">${words}</div>`).join('');
-    box.innerHTML = `<div class="cover__bg" aria-hidden="true">${tapes}</div>
+    box.innerHTML = `<div class="cover__stripes" aria-hidden="true"></div>
     <div class="cover__in">
-      <img class="cover__logo" src="assets/logo.svg" alt="International Combat Federation" width="84" height="84">
-      <h1 class="cover__title">Website under construction</h1>
-      <p class="cover__text">The new International Combat Federation website is being built. Please check back soon.</p>
+      <img class="cover__icf" src="/assets/logo.svg" alt="International Combat Federation" width="96" height="96">
+      <img class="cover__logo" src="/assets/icffc-logo.jpeg" alt="ICFFC.COM" width="1086" height="362">
+      <h1 class="cover__title">Coming <span>Soon</span></h1>
+      <div class="cover__bar" aria-hidden="true"></div>
+      <p class="cover__text">We're working hard on something new. Our website will be launching shortly — stay tuned.</p>
       <form class="cover__form" novalidate>
         <div class="field"><label class="field__label" for="cover-user">Username</label>
           <input id="cover-user" name="username" autocomplete="username" autocapitalize="none" spellcheck="false"></div>
@@ -50,7 +49,9 @@
         <p class="cover__error" role="alert"></p>
         <button class="btn btn--red btn--lg btn--block" type="submit">Enter website</button>
       </form>
-    </div>`;
+    </div>
+    <footer class="cover__foot">&copy; ${new Date().getFullYear()} ICFFC.COM. All rights reserved.</footer>
+    <div class="cover__stripes" aria-hidden="true"></div>`;
     document.body.prepend(box);
     const form = box.querySelector('form');
     const error = box.querySelector('.cover__error');
