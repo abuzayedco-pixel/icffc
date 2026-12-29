@@ -63,5 +63,7 @@ window.ICF_CONFIG = {
     { id: 'light-heavyweight', name: 'Light heavyweight', limitKg: 93 },
     { id: 'heavyweight', name: 'Heavyweight', limitKg: 120.2 }
   ],
-  disciplines: ['MMA', 'Kickboxing', 'Muay Thai', 'Boxing', 'Grappling']
+  disciplines: ['MMA', 'Kickboxing', 'Muay Thai', 'Boxing', 'Grappling'],
+  // The events within kickboxing. A fighter picks one when registering.
+  kickboxingEvents: ['Kick light', 'Full contact', 'Low kick', 'K1']
 };

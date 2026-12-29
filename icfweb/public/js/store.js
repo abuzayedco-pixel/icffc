@@ -282,6 +282,7 @@
       startsAt: str(d.startsAt, 40), // a day without a time means the time isn't set yet
       segment: SEGMENTS.includes(d.segment) ? d.segment : 'main-card',
       discipline: str(d.discipline, 40),
+      ruleset: str(d.ruleset, 40), // the kickboxing event, like "K1"
       category: str(d.category, 40) || classParts(d.weightClass).group,
       weightClass: str(d.weightClass, 40),
       catchweightKg: num(d.catchweightKg),
@@ -383,6 +384,7 @@
       eventId: str(d.eventId, 80),
       fighterId: str(d.fighterId, 80),
       discipline: str(d.discipline, 40),
+      ruleset: str(d.ruleset, 40), // the kickboxing event, like "K1"
       weightClass: str(d.weightClass, 40),
       weightKg: num(d.weightKg),
       level: ['amateur', 'semi-pro', 'pro'].includes(d.level) ? d.level : 'amateur',

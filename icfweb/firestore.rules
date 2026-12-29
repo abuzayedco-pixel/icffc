@@ -227,7 +227,7 @@ service cloud.firestore {
       return signedIn()
         && id == d.eventId + '_' + d.fighterId
         && d.keys().hasOnly([
-          'eventId', 'fighterId', 'discipline', 'weightClass', 'weightKg', 'level', 'notes',
+          'eventId', 'fighterId', 'discipline', 'ruleset', 'weightClass', 'weightKg', 'level', 'notes',
           'eventTitle', 'fighterName', 'clubId', 'clubName', 'ownerUid', 'status', 'adminNote', 'boutId',
           'entryNo', 'createdAt', 'updatedAt'])
         && d.entryNo == entryNo
@@ -242,6 +242,7 @@ service cloud.firestore {
         && d.status == 'pending'
         && d.adminNote == ''
         && d.boutId == ''
+        && text(d.ruleset, 40)
         && text(d.notes, 600)
         && text(d.fighterName, 90);
     }

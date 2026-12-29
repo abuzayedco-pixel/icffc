@@ -365,7 +365,7 @@
             ? ui.table([
                 { label: 'Bout', cell: (b) => html`<strong class="num">${b.order}</strong><span class="cell-note bout-when">${days > 1 && fmt.wday(b.startsAt) ? html`${fmt.wday(b.startsAt)}<br>` : ''}${ui.boutTime(b)}</span>` },
                 { label: 'Fighters', cell: (b) => html`<div class="duel">${side(b.red, 'red', b)}${side(b.blue, 'blue', b)}</div>` },
-                { label: 'Category', cell: (b) => html`${ui.boutWeight(b)}<span class="cell-note">${b.discipline}, ${b.rounds} \u00d7 ${b.roundMinutes} min</span>${b.titleFight ? html`<span class="tag tag--gold">Title fight</span>` : ''}` },
+                { label: 'Category', cell: (b) => html`${ui.boutWeight(b)}<span class="cell-note">${ui.disciplineText(b)}, ${b.rounds} \u00d7 ${b.roundMinutes} min</span>${b.titleFight ? html`<span class="tag tag--gold">Title fight</span>` : ''}` },
                 { label: 'Referee', cell: (b) => b.refereeName || html`<span class="muted">Not chosen</span>` },
                 { label: 'Winner', cell: winner },
                 { label: '', cls: 'cell-actions', cell: (b) => html`<div class="bout-tools">
@@ -529,7 +529,7 @@
                 { label: 'Entry no.', cell: (r) => (r.entryNo ? html`<strong class="num">${r.entryNo}</strong>` : html`<span class="muted">\u2014</span>`) },
                 { label: 'Fighter', cell: (r) => html`<strong>${r.fighterName}</strong>${r.sample ? ui.sampleTag() : ''}<span class="cell-note">${r.clubName || 'Independent'}</span>` },
                 { label: 'Event', cell: (r) => html`${r.eventTitle}<span class="cell-note">Sent ${fmt.stamp(r.createdAt)}</span>` },
-                { label: 'Category', cell: (r) => html`${ui.className(r.weightClass)}<span class="cell-note">${r.discipline}, ${ui.label('level', r.level)}</span>` },
+                { label: 'Category', cell: (r) => html`${ui.className(r.weightClass)}<span class="cell-note">${ui.disciplineText(r)}, ${ui.label('level', r.level)}</span>` },
                 { label: 'Status', cell: (r) => (r.status === 'pending' ? html`<span class="muted">Not decided</span>` : ui.pill('reg', r.status)) },
                 { label: '', cls: 'cell-actions', cell: (r) => html`
                     ${r.status === 'pending' ? html`<button class="btn btn--ghost btn--sm" type="button" data-set="approved" data-id="${r.id}">Approve</button>` : ''}
@@ -572,7 +572,7 @@
             ui.dialog({
               title: r.fighterName,
               wide: true,
-              body: html`<p class="muted">${r.eventTitle}: ${ui.className(r.weightClass)}, ${r.discipline}, entered at ${r.weightKg || '?'} kg, ${ui.label('level', r.level)}. Status: ${ui.label('reg', r.status)}.${r.entryNo ? html` Entry number: <strong>${r.entryNo}</strong>.` : ''}</p>
+              body: html`<p class="muted">${r.eventTitle}: ${ui.className(r.weightClass)}, ${ui.disciplineText(r)}, entered at ${r.weightKg || '?'} kg, ${ui.label('level', r.level)}. Status: ${ui.label('reg', r.status)}.${r.entryNo ? html` Entry number: <strong>${r.entryNo}</strong>.` : ''}</p>
                 ${r.notes ? html`<div class="note">${icon('info')}<span><strong>Fighter's note:</strong> ${r.notes}</span></div>` : ''}
                 ${f ? await privateDetails(f) : html`<p class="muted">This fighter profile has been deleted.</p>`}`
             });
@@ -1198,12 +1198,12 @@
       });
     }
 
-    // Fighters by weight category. Male and female fighters in one category are listed apart.
+    // Fighters by weight category and kickboxing event. Male and female fighters in one category are listed apart.
     function waitingByClass(rows, fighters) {
       const groups = {};
       rows.forEach((r) => {
         const f = fighters.find((x) => x.id === r.fighterId) || {};
-        const name = ui.className(r.weightClass) + ', ' + (f.gender === 'female' ? 'female' : 'male');
+        const name = ui.className(r.weightClass) + ', ' + (r.ruleset ? r.ruleset + ', ' : '') + (f.gender === 'female' ? 'female' : 'male');
         (groups[name] = groups[name] || []).push(r);
       });
       return Object.keys(groups)
@@ -1355,10 +1355,13 @@
           return f ? { fighterId: id, name: U.fullName(f), club: f.clubName || '', record: U.recordText(f) } : prev;
         };
         const ref = refs.find((r) => r[0] === d.refereeId);
+        // The kickboxing event, when both fighters registered for the same one
+        const sets = ids.map((id) => (regOf(id) ? regOf(id).ruleset || '' : b.ruleset || ''));
         const data = Object.assign({}, b, d, {
           eventId: ev.id,
           startsAt: d.time ? ui.fromISTInput((d.day || day) + 'T' + d.time) : d.day || day,
           category: U.classParts(d.weightClass).group || U.classParts((regOf(ids[0]) || {}).weightClass).group,
+          ruleset: d.discipline === 'Kickboxing' && sets[0] === sets[1] ? sets[0] : '',
           catchweightKg: d.weightClass === 'catchweight' ? d.catchweightKg : null,
           refereeName: ref ? ref[1] : '',
           red: corner(ids[0], b.red),

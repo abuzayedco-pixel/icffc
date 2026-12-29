@@ -254,7 +254,7 @@
                 { label: 'Event', cell: (r) => html`<a class="link" href="event.html?id=${enc(r.eventId)}">${r.eventTitle}</a>` },
                 { label: 'Fighter', cell: (r) => r.fighterName },
                 { label: 'Entry no.', cell: (r) => (['approved', 'matched'].includes(r.status) && r.entryNo ? html`<strong class="num">${r.entryNo}</strong>` : html`<span class="muted">\u2014</span>`) },
-                { label: 'Category', cell: (r) => html`${ui.className(r.weightClass)}<span class="muted"> ${r.discipline}</span>` },
+                { label: 'Category', cell: (r) => html`${ui.className(r.weightClass)}<span class="muted"> ${ui.disciplineText(r)}</span>` },
                 { label: 'Sent', cell: (r) => fmt.stamp(r.createdAt) },
                 { label: 'Status', cell: (r) => html`${ui.pill('reg', r.status)}${r.adminNote ? html`<span class="cell-note">${r.adminNote}</span>` : ''}` }
               ], regs)

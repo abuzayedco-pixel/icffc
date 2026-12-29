@@ -562,6 +562,8 @@
     if (b.weightClass === 'catchweight') return 'Catchweight' + (b.catchweightKg ? ' ' + b.catchweightKg + ' kg' : '');
     return (short && ICF.util.classParts(b.weightClass).weight) || className(b.weightClass);
   }
+  // The discipline of a registration or bout, with its kickboxing event: "Kickboxing, K1"
+  const disciplineText = (x) => [x.discipline, x.ruleset].filter(Boolean).join(', ');
   const boutTime = (b) => fmt.time(b.startsAt) || 'Time TBA';
   // opts: day (also show the day), short (see boutWeight), actions (buttons for the row)
   function boutRow(b, opts) {
@@ -592,7 +594,7 @@
       <div class="bout__info">
         ${res && resultText(res) ? html`<span class="bout__result">${resultText(res)}</span>` : ''}
         <span class="bout__class">${boutWeight(b, opts.short)}</span>
-        <span>${b.discipline}, ${b.rounds} \u00d7 ${b.roundMinutes} min</span>
+        <span>${disciplineText(b)}, ${b.rounds} \u00d7 ${b.roundMinutes} min</span>
         ${b.refereeName ? html`<span>Referee: ${b.refereeName}</span>` : ''}
         ${b.titleFight ? html`<span class="tag tag--gold">${icon('belt')}Title fight</span>` : ''}
         ${opts.actions ? opts.actions(b) : ''}
@@ -1025,7 +1027,7 @@
     toast, errorText, setBusy, dialog, confirmBox,
     field, fields, readForm, validate, showFieldError, bindImagePickers, pickedImage, compressImage,
     photo, productImage, sampleTag, pill, empty, skeleton, table,
-    resultText, boutAgeGroup, boutWeight, boutTime, boutRow, boutList, fighterCard, eventCard, eventCover,
+    resultText, boutAgeGroup, boutWeight, disciplineText, boutTime, boutRow, boutList, fighterCard, eventCard, eventCover,
     videoCover, videoCard, playVideo, bindVideos,
     isPast, isOn, registrationOpenNow, ticketsOpenNow, isFreeEntry, countdown, qrSVG,
     injectFilters, renderHeader, renderAuth, renderFooter, renderBanners, fatal, setTitle, requireLogin, tabStrip

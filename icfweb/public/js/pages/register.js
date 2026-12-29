@@ -118,6 +118,7 @@
       fighterId: (roster.find((f) => f.id === ui.param('fighter')) || roster[0]).id,
       dob: '',
       group: '',
+      ruleset: '', // the kickboxing event, like "K1"
       weight: '', // the weight category, like "57 kg", once picked
       follow: true // it still goes with the current weight, because nobody picked another one
     };
@@ -129,6 +130,12 @@
       return allowed.map((c) => [c.id, c.name + ' (up to ' + c.limitKg + ' kg)']);
     };
     const discOptions = (e) => (e.disciplines && e.disciplines.length ? e.disciplines : ui.disciplines());
+
+    // Kickboxing has its own events (K1, Low kick...). Other disciplines don't ask.
+    const kickEvents = (window.ICF_CONFIG || {}).kickboxingEvents || [];
+    const kickField = (disc) => (disc === 'Kickboxing' && kickEvents.length
+      ? ui.field({ name: 'ruleset', label: 'Kickboxing event', type: 'select', required: true, span: 'full', options: kickEvents.map((k) => [k, k]), placeholder: 'Choose an event' }, state.ruleset)
+      : '');
 
     await loadFighter(); // before the form is drawn, so its button works from the moment it shows
     root.innerHTML = String(html`<div class="reg-grid">
@@ -183,7 +190,8 @@
         ${ui.field({ name: 'weightClass', label: 'Weight category', type: 'select', required: true, span: 'full', placeholder: 'Choose a weight category',
           options: g ? g.weights.map((w) => [entryText(g, w), W.label(w)]) : [],
           help: why + (g ? ' The fighter must make the weight at the weigh-in.' : '') }, g && pick != null ? entryText(g, pick) : '')}
-        <div class="field field--half"><span class="field__label">Discipline</span><p class="field__static">Kickboxing</p></div>
+        <div class="field field--full"><span class="field__label">Discipline</span><p class="field__static">Kickboxing</p></div>
+        ${kickField('Kickboxing')}
         <div class="field field--half"><span class="field__label">Level</span><p class="field__static">Amateur</p></div>`;
     }
 
@@ -214,8 +222,10 @@
         const suggested = ui.classOfFighter(f);
         const classOpts = classOptions(e);
         const pick = suggested && classOpts.some((o) => o[0] === suggested.id) ? suggested.id : '';
+        const disc = (f.disciplines || []).find((d) => discOptions(e).includes(d)) || '';
         body = html`
-          ${ui.field({ name: 'discipline', label: 'Discipline', type: 'select', required: true, options: discOptions(e), placeholder: 'Choose a discipline' }, (f.disciplines || []).find((d) => discOptions(e).includes(d)) || '')}
+          ${ui.field({ name: 'discipline', label: 'Discipline', type: 'select', required: true, span: 'full', options: discOptions(e), placeholder: 'Choose a discipline' }, disc)}
+          <div id="kick-event" class="field--full" ${disc === 'Kickboxing' ? '' : ui.raw('hidden')}>${kickField(disc)}</div>
           ${ui.field({ name: 'weightClass', label: 'Weight class', type: 'select', required: true, options: classOpts, placeholder: 'Choose a weight class', help: suggested ? 'From the fighter profile.' : 'Add a weight to the fighter profile to get a suggestion.' }, pick)}
           ${ui.field({ name: 'weightKg', label: 'Current weight', type: 'number', required: true, min: 30, max: 250, step: 0.1, suffix: 'kg', inputmode: 'decimal' }, f.weightKg || '')}
           ${ui.field({ name: 'level', label: 'Level', type: 'radios', required: true, options: [['amateur', 'Amateur'], ['semi-pro', 'Semi-pro'], ['pro', 'Professional']] }, f.level || 'amateur')}`;
@@ -236,6 +246,7 @@
     }
     async function changeFighter() {
       state.group = '';
+      state.ruleset = '';
       await loadFighter();
       if (form.elements.weightKg) form.elements.weightKg.value = fighter().weightKg || '';
       renderFields();
@@ -247,7 +258,7 @@
             { label: 'Event', cell: (r) => html`<a class="link" href="event.html?id=${enc(r.eventId)}">${r.eventTitle}</a>` },
             { label: 'Fighter', cell: (r) => r.fighterName },
             { label: 'Entry no.', cell: (r) => (['approved', 'matched'].includes(r.status) && r.entryNo ? html`<strong class="num">${r.entryNo}</strong>` : html`<span class="muted">\u2014</span>`) },
-            { label: 'Category', cell: (r) => html`${ui.className(r.weightClass)}<span class="muted"> ${r.discipline}</span>` },
+            { label: 'Category', cell: (r) => html`${ui.className(r.weightClass)}<span class="muted"> ${ui.disciplineText(r)}</span>` },
             { label: 'Status', cell: (r) => html`${ui.pill('reg', r.status)}${r.adminNote ? html`<span class="cell-note">${r.adminNote}</span>` : ''}` },
             { label: '', cls: 'cell-actions', cell: (r) => (['pending', 'approved'].includes(r.status) ? html`<button class="btn btn--ghost btn--sm" type="button" data-withdraw="${r.id}">Withdraw</button>` : '') }
           ], rows)
@@ -287,6 +298,12 @@
         renderFields();
         return;
       }
+      if (name === 'ruleset') state.ruleset = e.target.value;
+      if (name === 'discipline') {
+        const box = $('#kick-event');
+        box.innerHTML = String(kickField(e.target.value));
+        box.hidden = !box.innerHTML;
+      }
       const poster = posterOf(ev());
       const g = poster && poster.categories.find((x) => x.id === state.group);
       if (g && (name === 'weightClass' || name === 'weightKg')) {
@@ -313,6 +330,7 @@
           eventId: state.eventId,
           fighterId: state.fighterId,
           discipline: poster ? 'Kickboxing' : form.elements.discipline.value,
+          ruleset: form.elements.ruleset ? form.elements.ruleset.value : '',
           weightClass: form.elements.weightClass.value,
           weightKg: form.elements.weightKg.value,
           level: poster ? 'amateur' : ($('input[name=level]:checked', form) || {}).value,
