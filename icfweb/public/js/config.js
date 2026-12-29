@@ -46,6 +46,10 @@ window.ICF_CONFIG = {
     timeZone: 'Asia/Kolkata'
   },
 
+  // Entry numbers: a fighter gets these letters and the next number when ICF approves the registration,
+  // like ICFNAC000501. Each event can have its own, in Admin > Events > Edit.
+  entryNumbers: { letters: 'ICFNAC', first: 501 },
+
   // Starting values. Admins can change both lists in Admin > Settings.
   weightClasses: [
     { id: 'atomweight', name: 'Atomweight', limitKg: 47.6 },
